@@ -56,3 +56,10 @@ canvas.s3d:active{cursor:grabbing}
 .cpanel .sfx{z-index:3}.clines{position:relative;z-index:1}
 .cpanel:not(.hasart) .clines{margin-top:6px}
 .comic .cpanel:last-child:nth-child(odd){grid-column:1/-1}
+.cpanel.hasart{padding-top:34px}
+.cpanel.hasart .cl img.cimg{width:44px;height:44px}
+.cpanel.hasart .bub{max-width:calc(100% - 54px)}
+.cpanel.hasart .sfx{top:40px;right:16px;font-size:26px}
+.comic .cpanel.hasart:last-child:nth-child(odd){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+.comic .cpanel.hasart:last-child:nth-child(odd) img.cart{margin-bottom:0}
+@media (max-width:760px){.comic .cpanel.hasart:last-child:nth-child(odd){display:block}.comic .cpanel.hasart:last-child:nth-child(odd) img.cart{margin-bottom:10px}}
