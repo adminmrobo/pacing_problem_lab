@@ -1,0 +1,17 @@
+{
+  "series_ko": "페이싱 문제 연구실",
+  "title_ko": "페이싱 문제 연구실 — 기술·사회·정책, 세 가지 속도",
+  "site_title": "기술 200km, 사회 50km, 정책 20km — 세 가지 속도로 그려 보는 나라의 성장 경로",
+  "site_url": "https://adminmrobo.github.io/pacing_problem_lab/",
+  "field": "경제·수학·최적화",
+  "domain": ["econ"],
+  "skill": "ai-lab-explainer-plain 1.6",
+  "ontology": {"pages": [{"path": "index.html", "kg": true, "export": true}], "files": ["KG_00_registry.json"]},
+  "i18n": {"langs": ["ko"], "pages": {"ko": 1}, "readme_langs": ["ko"]},
+  "languages": ["ko"],
+  "items": [
+    {"id": "cover_01", "role": "cover", "embedded_in": "index.html", "key": "header#cover", "size": [1600, 900], "characters": ["doc", "asst", "fly", "jupanbot"], "robot": "jupanbot-v2", "prompt_en": "docs/COVER_01_pacing.md", "source_of": null, "status": "todo"},
+    {"id": "og", "role": "og", "path": "assets/og/cover_01.jpg", "size": [1200, 630], "characters": ["doc", "asst", "fly", "jupanbot"], "robot": "jupanbot-v2", "prompt_en": null, "source_of": "cover_01", "status": "placeholder"}
+  ],
+  "updated": "2026-11-27"
+}

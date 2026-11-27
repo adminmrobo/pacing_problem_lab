@@ -1,0 +1,299 @@
+{
+ "version": "1.0",
+ "date": "2026-11-27",
+ "vocabularies": {
+  "jel": "https://www.aeaweb.org/econlit/jelCodes.php"
+ },
+ "ids": {
+  "lab:concept/solow-steady-state": {
+   "ko": "솔로우 모형과 정상상태",
+   "en": "Solow model and steady state",
+   "page": "index",
+   "domain": [
+    "econ"
+   ],
+   "jel": [
+    "O41"
+   ]
+  },
+  "lab:concept/technology-absorption": {
+   "ko": "기술 흡수 속도(사회 속도)",
+   "en": "technology absorption speed",
+   "page": "index",
+   "domain": [
+    "econ"
+   ],
+   "jel": [
+    "O33",
+    "O47"
+   ]
+  },
+  "lab:concept/pacing-problem": {
+   "ko": "페이싱 문제와 정책 시차",
+   "en": "pacing problem and policy lag",
+   "page": "index",
+   "domain": [
+    "econ"
+   ],
+   "jel": [
+    "O38",
+    "J65"
+   ]
+  },
+  "lab:concept/hamiltonian-policy-speed": {
+   "ko": "해밀토니안과 그림자 가격",
+   "en": "current-value Hamiltonian and shadow price",
+   "page": "index",
+   "domain": [
+    "econ"
+   ],
+   "jel": [
+    "C61",
+    "O41"
+   ]
+  },
+  "lab:method/01-duel-fly": {
+   "ko": "정책 먼저 (정책 120km)",
+   "en": "duel choice A 01",
+   "page": "index",
+   "domain": [
+    "econ"
+   ]
+  },
+  "lab:method/01-duel-robo": {
+   "ko": "사회 먼저 (사회 90km)",
+   "en": "duel choice B 01",
+   "page": "index",
+   "domain": [
+    "econ"
+   ]
+  },
+  "lab:term/solow-model": {
+   "ko": "솔로우 모형",
+   "en": "Solow model",
+   "page": "index",
+   "domain": [
+    "econ"
+   ],
+   "jel": [
+    "O41"
+   ]
+  },
+  "lab:term/steady-state": {
+   "ko": "정상상태",
+   "en": "steady state",
+   "page": "index",
+   "domain": [
+    "econ"
+   ],
+   "jel": [
+    "O41"
+   ]
+  },
+  "lab:term/technology-growth-rate": {
+   "ko": "기술 성장률",
+   "en": "technology growth rate",
+   "page": "index",
+   "domain": [
+    "econ"
+   ]
+  },
+  "lab:term/absorption-speed": {
+   "ko": "흡수 속도",
+   "en": "absorption speed",
+   "page": "index",
+   "domain": [
+    "econ"
+   ],
+   "jel": [
+    "O33"
+   ]
+  },
+  "lab:term/pacing-problem": {
+   "ko": "페이싱 문제",
+   "en": "pacing problem",
+   "page": "index",
+   "domain": [
+    "econ"
+   ],
+   "jel": [
+    "O38"
+   ]
+  },
+  "lab:term/coverage-gap": {
+   "ko": "보전 공백",
+   "en": "coverage gap",
+   "page": "index",
+   "domain": [
+    "econ"
+   ],
+   "jel": [
+    "J65",
+    "H53"
+   ]
+  },
+  "lab:term/policy-speed": {
+   "ko": "정책 속도",
+   "en": "policy adjustment speed",
+   "page": "index",
+   "domain": [
+    "econ"
+   ]
+  },
+  "lab:term/unrest-threshold": {
+   "ko": "불안 문턱",
+   "en": "unrest threshold",
+   "page": "index",
+   "domain": [
+    "econ"
+   ],
+   "jel": [
+    "D74"
+   ]
+  },
+  "lab:term/hamiltonian": {
+   "ko": "해밀토니안",
+   "en": "Hamiltonian",
+   "page": "index",
+   "domain": [
+    "econ"
+   ],
+   "jel": [
+    "C61"
+   ]
+  },
+  "lab:term/shadow-price": {
+   "ko": "그림자 가격",
+   "en": "shadow price (costate)",
+   "page": "index",
+   "domain": [
+    "econ"
+   ],
+   "jel": [
+    "C61"
+   ]
+  },
+  "lab:term/automatic-stabilizer": {
+   "ko": "자동 안정화 장치",
+   "en": "automatic stabilizer",
+   "page": "index",
+   "domain": [
+    "econ"
+   ],
+   "jel": [
+    "E62",
+    "J65"
+   ]
+  },
+  "lab:concept/economic-growth": {
+   "ko": "경제성장",
+   "en": "economic growth",
+   "page": "index",
+   "domain": [
+    "econ"
+   ],
+   "sameAs": [
+    "https://adminmrobo.github.io/basic_economic_lab/02_think_like_economist.html#lv2"
+   ]
+  },
+  "lab:concept/constant-returns-to-scale": {
+   "ko": "규모에 대한 수익 불변",
+   "en": "constant returns to scale",
+   "page": "index",
+   "domain": [
+    "econ"
+   ],
+   "sameAs": [
+    "https://adminmrobo.github.io/optimization_3d_map/first_step_2.html#s43"
+   ]
+  },
+  "lab:concept/euler-method": {
+   "ko": "오일러 방법(계단 풀이)",
+   "en": "Euler method",
+   "page": "index",
+   "domain": [
+    "econ"
+   ],
+   "sameAs": [
+    "https://adminmrobo.github.io/optimization_3d_map/first_step_2.html#s44"
+   ]
+  },
+  "lab:concept/production-functions-ai": {
+   "ko": "생산함수와 AI 대체",
+   "en": "production functions and AI substitution",
+   "page": "index",
+   "domain": [
+    "econ"
+   ],
+   "sameAs": [
+    "https://adminmrobo.github.io/labor_economics/04_labor_demand.html#lv3"
+   ]
+  },
+  "lab:concept/conditional-labor-demand": {
+   "ko": "조건부 노동수요함수",
+   "en": "conditional labor demand function",
+   "page": "index",
+   "domain": [
+    "econ"
+   ],
+   "sameAs": [
+    "https://adminmrobo.github.io/my_article_06_AI_effect_to_labor_demand/01_labor_demand_ai.html#lv2"
+   ]
+  },
+  "lab:concept/transfer-income": {
+   "ko": "이전소득",
+   "en": "transfer income",
+   "page": "index",
+   "domain": [
+    "econ"
+   ],
+   "sameAs": [
+    "https://adminmrobo.github.io/basic_economic_lab/01_ten_principles.html#lv1"
+   ]
+  },
+  "lab:concept/threshold-wage": {
+   "ko": "임계임금과 절벽형 노동수요",
+   "en": "threshold wage and cliff-shaped labor demand",
+   "page": "index",
+   "domain": [
+    "econ"
+   ],
+   "sameAs": [
+    "https://adminmrobo.github.io/labor_economics/04s_special_ai_substitution.html#lv2"
+   ]
+  },
+  "lab:concept/discounting": {
+   "ko": "할인과 시간선호",
+   "en": "discounting and time preference",
+   "page": "index",
+   "domain": [
+    "econ"
+   ],
+   "sameAs": [
+    "https://adminmrobo.github.io/micro_economics/v2/19_time.html#lv1"
+   ]
+  },
+  "lab:concept/lagrange-multipliers": {
+   "ko": "라그랑주 승수",
+   "en": "Lagrange multipliers",
+   "page": "index",
+   "domain": [
+    "econ"
+   ],
+   "sameAs": [
+    "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/01_lagrangian.html#r04"
+   ]
+  },
+  "lab:concept/hamiltons-equations": {
+   "ko": "해밀턴 식 (물리)",
+   "en": "Hamilton's equations",
+   "page": "index",
+   "domain": [
+    "econ"
+   ],
+   "sameAs": [
+    "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/02_hamiltonian.html#r07"
+   ]
+  }
+ }
+}
