@@ -17,7 +17,7 @@ sys.path.insert(0, B)
 SP = json.load(open(os.path.join(B, 'sprites.json'), encoding='utf-8'))
 CSS = open(os.path.join(B, 'base.css'), encoding='utf-8').read() + '\n' + open(os.path.join(B, 'plain.css'), encoding='utf-8').read() + '\n' + open(os.path.join(B, 'extra.css'), encoding='utf-8').read()
 JS = '\n'.join(open(os.path.join(B, f), encoding='utf-8').read() for f in ['lab.js', 'sims_core.js', 'model.js', 'sims_pacing.js'])
-NAMES = {'doc': '박사', 'asst': '하루', 'fly': '초파리 연구원', 'robo': '주판봇', 'sia': '시아', 'moa': '모아', 'x1': 'X1', 'x2': 'X2', 'x3': 'X3'}
+NAMES = {'doc': '박사', 'asst': '하루', 'fly': '초파리 연구원', 'robo': '주판봇', 'sia': '인턴 시아', 'moa': '인턴 모아', 'x1': 'X1', 'x2': 'X2', 'x3': 'X3'}
 DEFM = {'doc': 'front', 'asst': 'smile', 'fly': 'clip', 'robo': 'smile', 'sia': 'start', 'moa': 'judge', 'x1': 'watch', 'x2': 'watch', 'x3': 'watch'}
 e = html.escape
 
@@ -37,8 +37,10 @@ def say(who, mood, text, M):
     return f'<div class="say" data-who="{who}">{img(who, mood, M)}<div><b class="name">{NAMES[who]}</b><p>{text}</p></div></div>'
 
 CREW = [
- ('공동 진행', [('doc', '연구실 책임자. 상황 질문으로 문을 열고, 수식이 무슨 뜻인지 먼저 말로 풀어 줘요. 끝에는 "이 숫자는 이런 뜻"으로 정리해요.'), ('asst', '조수 하루. 오늘은 박사와 함께 진행하며 3D 속도 공간 실험실을 운전해요. 수식이 나오면 손을 들고 대신 물어봐요.')]),
- ('연구원', [('fly', '의심하는 쪽. "그 숫자, 가정을 바꿔도 맞아?"를 달고 살며 눌러 볼 버튼을 알려 줘요.'), ('robo', '확신하는 쪽. 크고 빠른 숫자를 좋아해서 가끔 성급하게 결론을 내요.')]),
+ ('인턴 · 뉴스 읽는 사람', [('sia', '인턴 시아. 뉴스를 먼저 읽고 "그래서 무슨 뜻이야?"를 묻는 차분한 정리 담당.'), ('moa', '인턴 모아. 주변 사람들 이야기를 들고 와서 "그럼 그 사람들은 어떻게 해?"를 걱정하는 질문 담당.')]),
+ ('안내 · 공동 진행', [('asst', '조수 하루. 인턴들과 같은 눈높이에서 감을 잡아 주고, 마지막 화에서는 3D 속도 공간 실험실을 운전해요.'), ('doc', '박사. 원리를 말로 먼저 풀고 식으로 정리해요. 오늘은 하루와 함께 진행해요.')]),
+ ('해설 릴레이', [('fly', '초파리 연구원. "그 가정, 바꿔도 맞아?"를 묻는 의심 담당.'), ('robo', '주판봇. 작은 숫자로 직접 계산해 보여 주는 계산 담당. 가끔 성급해요.')]),
+ ('뒷자리 · 미공개 식구', [('x1', 'X1. 확인 퀴즈를 내요.'), ('x2', 'X2. AI가 낸 답에서 이상한 곳을 찾아요.'), ('x3', 'X3. 마지막에 한 줄로 정리해요.')]),
 ]
 
 def crew_html(M):
@@ -81,7 +83,7 @@ def head(P, title, desc, fname):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta name="ahnboat:skill" content="ai-lab-explainer 1.19">
 <meta name="description" content="{e(desc)}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{e(title)}">
@@ -148,11 +150,11 @@ def kg_build(P):
         a = f'#{l["id"]}'
         n = node(l['node'][0], l['node'][1], l['node'][2], l['node'][3], a, l['node'][4], level=i + 1, family=fam, anchorType='D', flyStrength='none')
         lv.append(n)
-        lim = node(f'lab:limitation/{num}-{l["id"]}', 'Limitation', l['limit_short'], l.get('limit_en', 'limitation of ' + l['node'][3]), a, l['explain']['limit'])
+        lim = node(f'lab:limitation/{num}-{l["id"]}', 'Limitation', l['limit_short'], l.get('limit_en', 'limitation of ' + l['node'][3]), a, l['limit'])
         edge(n, 'hasLimitation', lim, a)
         sim = node(f'lab:simulation/{num}-{l["id"]}', 'Simulation', l['sim_title'], 'simulation: ' + l['node'][3], a, '설명용 모형 실험')
         edge(n, 'demonstratedBy', sim, a)
-        an = node(f'lab:analogy/{num}-{l["id"]}', 'Analogy', l['pair']['short'], 'analogy for ' + l['node'][3], a, re.sub('<[^>]+>', '', l['pair']['left']))
+        an = node(f'lab:analogy/{num}-{l["id"]}', 'Analogy', l['analogy'][0], 'analogy for ' + l['node'][3], a, re.sub('<[^>]+>', '', l['analogy'][1]))
         edge(an, 'analogyOf', n, a, 'mid')
         for qi, q in enumerate(P['quiz'].get(l['id'], [])):
             qn = node(f'lab:quiz/{num}-{l["id"]}-{qi+1}', 'QuizItem', re.sub('<[^>]+>', '', q['q'])[:60], f'quiz {num}-{l["id"]}-{qi+1}', a)
@@ -333,11 +335,11 @@ def level_html(l, i, M, P):
 
 def duel_html(P, M):
     D = P['duel']
-    for w_, m_ in [('fly', 'point'), ('robo', 'coin'), ('fly', 'coffee'), ('robo', 'calc'), ('doc', 'think'), ('asst', 'report'), ('asst', 'firm')]: M.add(w_, m_)
+    for w_, m_ in [('sia', 'start'), ('fly', 'point'), ('robo', 'coin'), ('fly', 'coffee'), ('robo', 'calc'), ('doc', 'think'), ('asst', 'report'), ('asst', 'firm')]: M.add(w_, m_)
     return f"""<section class="level" id="duel"><div class="wrap stack">
 <div class="lvhead"><h2>대결 — {D["question"]}</h2><p class="lead">{D["setup"]}</p></div>
 <div class="duel" id="duelBox">
-<div class="referee">{say("asst","firm",f"하루가 숫자를 맡을게요. 판정 기준은 <b>{D['metric']}</b>(높을수록 좋음). 이번 질문은 가정에 따라 답이 갈릴 수 있어서, 두 가정을 모두 계산해 같은 크기로 보여 드려요.",M)}</div>
+<div class="referee">{say("sia","start",f"인턴 시아가 시작을 알릴게요. 숫자는 하루가, 판정은 박사가 맡아요. 판정 기준은 <b>{D['metric']}</b>(높을수록 좋음). 이번 질문은 가정에 따라 답이 갈릴 수 있어서, 두 가정을 모두 계산해 같은 크기로 보여 드려요.",M)}</div>
 <div class="vs"><div class="side fly">{img("fly","point",M)}<b style="color:var(--c-fly)">초파리 연구원</b><p>{D["fly_line"]}</p><span class="lvtag">{D["fly_choice"]}</span></div><div class="mid">VS</div><div class="side robo">{img("robo","coin",M)}<b style="color:var(--c-robo)">주판봇</b><p>{D["robo_line"]}</p><span class="lvtag">{D["robo_choice"]}</span></div></div>
 <p class="muted" style="text-align:center">먼저 맞혀 보기 (기록만 하고 저장하지 않아요)</p>
 <div class="guess"><button class="bt" type="button" data-g="fly" aria-pressed="false">초파리 연구원이 이길 것 같다</button><button class="bt" type="button" data-g="robo" aria-pressed="false">주판봇이 이길 것 같다</button></div>
@@ -349,52 +351,54 @@ def duel_html(P, M):
 <p class="notice">{D["notice"]}</p>
 </div></section>"""
 
-def links_html(P):
-    cards = ''.join(f'<a class="lkcard" href="{x["url"]}" target="_blank" rel="noopener"><span class="lktag">{e(x["tag"])}</span><b>{e(x["ko"])}</b><span>{e(x["def"])}</span><small>{e(x["page"])} →</small></a>' for x in P['links'])
-    return f"""<details open class="more" id="links"><summary>30초 복습 — ahnboat.xyz 온톨로지 색인에서 이어지는 개념</summary><p class="lead" style="margin-top:8px">{P["links_lead"]}</p><div class="lkgrid">{cards}</div></details>"""
+import comic as CM
 
-def space_html(P, M):
-    S3 = P['space']
-    talk = ''.join(say(*t, M) for t in S3['talk'])
-    return f"""<section class="level" id="space"><div class="wrap stack">
-<div class="lvhead"><div class="hexrow"><div class="hexno">3D<small>하루의 실험실</small></div><h2>{S3["title"]}</h2></div><p class="lead">{S3["lead"]}</p></div>
-<div class="keyline"><span class="kl-tag">세 나라 설정표</span><div class="tw"><table class="tb"><tr><th>나라</th><th>기술 속도</th><th>사회 속도</th><th>정책 속도</th><th>정책이 움직이는 방식</th></tr>{''.join(f'<tr><td><b style="color:{c}">{n}</b></td><td>{a}</td><td>{b}</td><td>{d}</td><td>{x}</td></tr>' for n, c, a, b, d, x in S3["table"])}</table></div></div>
-<div class="talk">{talk}</div>
-<section class="panel" aria-label="3D 속도 공간"><h3>실험 — 세 나라의 30년을 3D 속도 공간에서</h3><div class="sim" data-sim="space3d" data-cfg="{{}}"></div></section>
-<div class="explain"><details open class="more"><summary>자세한 풀이 — 3D 그림 읽는 법</summary><ol>{''.join(f'<li>{x}</li>' for x in S3["steps"])}</ol></details><p class="limit"><b>이 모형의 한계</b> · {S3["limit"]}</p></div>
-<div class="quiz" data-quiz="space"></div>
-</div></section>"""
+def ep_section(sid, num, short, title, lead, M, P, news=None, panels=None, key=None, relay=None, sims=(), close=None, quiz=None, extra=''):
+    o = [f'<section class="level" id="{sid}"><div class="wrap stack"><div class="lvhead"><div class="hexrow"><div class="hexno">{num}<small>{e(short)}</small></div><h2>{title}</h2></div><p class="lead">{lead}</p></div>']
+    if news: o.append(CM.news_html(news))
+    if panels: o.append(CM.comic_html(panels, M, img, NAMES, OUT))
+    if extra: o.append(extra)
+    if key: o.append(f'<div class="keyline"><span class="kl-tag">이번 화에서 가져갈 한 가지</span><p>{key}</p></div>')
+    if relay: o.append(CM.relay_html(relay, M, img, NAMES))
+    for st, sm in sims:
+        o.append(f'<section class="panel" aria-label="{e(st)}"><h3>직접 해 보기 — {st}</h3><div class="sim" data-sim="{sm}" data-cfg="{{}}"></div></section>')
+    if close: o.append('<div class="epclose">' + CM.comic_html(close, M, img, NAMES, OUT) + '</div>')
+    if quiz: o.append(f'<div class="quiz" data-quiz="{quiz}"></div>')
+    o.append('</div></section>')
+    return '\n'.join(o)
 
 def page(P):
     M = Moods(); L = P['levels']; num = P['num']
-    for k in ('doc', 'asst', 'fly', 'robo'): M.add(k, DEFM[k])
+    for k in NAMES: M.add(k, DEFM[k])
     D = P['duel']
     P['duels_js'] = [{'el': '#duelBox', 'fn': D['fn'], 'cfg': {}, 'metric': D['metric'], 'lesson': D['lesson'], 'condLesson': D['cond_lesson'], 'higherIsBetter': True, 'drawMargin': 0, 'fmt': '', 'unit': '점', 'dec': 1}]
     P['flow'] = []
     for l in L: P['flow'] += [[l['node'][2], 0], [l['limit_short'], 1]]
-    links = [('three', '3줄 요약'), ('cast', '식구')] + [(l['id'], f'{i+1} {l["short"]}') for i, l in enumerate(L)] + [('space', '3D 실험실'), ('duel', '대결'), ('sum', '정리'), ('kg', '색인'), ('export', '꾸러미')]
+    links = [('three', '3줄 요약'), ('cast', '식구'), ('ep0', '프롤로그')] + [(l['id'], f'{i+1}화 {l["short"]}') for i, l in enumerate(L)] + [('space', '마지막 화 3D'), ('duel', '대결'), ('sum', '정리'), ('kg', '색인'), ('export', '꾸러미')]
     o = [head(P, P['title'], P['desc'], P['file']), nav(links, SERIES_SHORT), cover(P, M, 'cover_01')]
     kp = ''.join(f'<div class="kpi {c}"><b>{v}</b><span>{t}</span></div>' for v, t, c in P['kpis'])
     hero_talk = ''.join(say(*t, M) for t in P['hero_talk'])
     o.append(f'<header class="hero" id="hero"><div class="wrap hero-grid"><div class="hero-text"><span class="eyebrow">{e(P["eyebrow"])}</span><h1>{P["title"]}</h1><p class="q">{P["question"]}</p><p>{P["intro"]}</p><section class="kpis k4">{kp}</section></div><div class="dialog">{hero_talk}</div></div></header>')
     T = P['three']; ab = ''.join(f'<dt>{e(a)}</dt><dd>{b}</dd>' for a, b in P.get('abbr', []))
-    o.append(f'<section class="level" id="three"><div class="wrap"><div class="three"><h2>처음 오신 분께 — 이 페이지를 3줄로</h2><ol><li><b>무엇을</b><span>{T["what"]}</span></li><li><b>왜 중요한가</b><span>{T["why"]}</span></li><li><b>업무에서는</b><span>{T["work"]}</span></li></ol><div class="route"><p><b>코드·수식을 몰라도 됩니다.</b> 단계마다 ① <b>가져갈 한 가지</b> → ② <b>일상으로 치면</b> → ③ <b>실험</b>만 봐도 충분해요. 수식 풀이와 자세한 설명도 모두 펼쳐 두었어요. 한꺼번에 보기 버거우면 아래 버튼으로 접을 수 있어요.</p><button class="bt" type="button" id="openAll" aria-pressed="true">펼친 내용 모두 접기</button></div>{"<details class=abbr><summary>기호와 영어 약어 풀이</summary><dl>"+ab+"</dl></details>" if ab else ""}</div></div></section>')
-    o.append(f'<section class="level" id="cast"><div class="wrap stack"><div class="lvhead"><h2>연구실 식구와 이 페이지 사용법</h2></div>{crew_html(M)}<p class="muted">노란 점선 밑줄을 누르거나 손가락으로 대면 뜻이 나옵니다. 오른쪽 아래 도우미에서 밑줄을 핵심 → 전체 → 끄기로 바꿀 수 있어요. 모든 실험의 숫자는 가상의 나라와 가상 단위로 만든 설명용 모형입니다.</p></div></section>')
-    W = P['why_steps']; Bg = P['big']
-    o.append('<section class="level" id="why"><div class="wrap stack"><div class="lvhead"><h2>왜 이 주제인가</h2></div><div class="steps">' + ''.join(f'<div><b>{a}</b><p>{b}</p></div>' for a, b in W) + '</div>'
-             + '<details open class="more"><summary>큰 그림 — 이 페이지가 흘러가는 4단계</summary>' + (f'<p class="lead">{P["big_lead"]}</p>' if P.get('big_lead') else '') + '<div class="steps four">' + ''.join(f'<div><b>{a}</b><p>{b}</p></div>' for a, b in Bg) + '</div></details>'
-             + P.get('speedo', '') + links_html(P) + '</div></section>')
-    for i, l in enumerate(L): o.append(level_html(l, i, M, P))
-    o.append(space_html(P, M))
+    o.append(f'<section class="level" id="three"><div class="wrap"><div class="three"><h2>처음 오신 분께 — 이 페이지를 3줄로</h2><ol><li><b>무엇을</b><span>{T["what"]}</span></li><li><b>왜 중요한가</b><span>{T["why"]}</span></li><li><b>업무에서는</b><span>{T["work"]}</span></li></ol><div class="route"><p><b>코드·수식을 몰라도 됩니다.</b> 화마다 뉴스 → 만화 → 해설 릴레이 → 직접 해 보기 순서예요. 만화와 "가져갈 한 가지"만 읽어도 흐름을 따라갈 수 있어요.</p><button class="bt" type="button" id="openAll" aria-pressed="true">펼친 내용 모두 접기</button></div>{"<details class=abbr><summary>기호 풀이</summary><dl>"+ab+"</dl></details>" if ab else ""}</div></div></section>')
+    o.append(f'<section class="level" id="cast"><div class="wrap stack"><div class="lvhead"><h2>등장인물과 이 페이지 사용법</h2></div>{crew_html(M)}<p class="muted">노란 점선 밑줄을 누르면 뜻이 나와요. 오른쪽 아래 도우미에서 밑줄을 핵심 → 전체 → 끄기로 바꿀 수 있어요. 뉴스와 나라는 모두 가상이고, 실험의 숫자는 설명용 모형이에요.</p></div></section>')
+    PR = P['prologue']
+    eps = '<div class="eplist">' + ''.join(f'<a href="#{l["id"]}"><b>{i+1}화</b><span>{e(l["ep_title"])}</span><small>{e(l["short"])}</small></a>' for i, l in enumerate(L)) + '<a href="#space"><b>마지막 화</b><span>하루의 3D 실험실</span><small>세 나라의 30년</small></a></div>'
+    o.append(ep_section('ep0', '0', '프롤로그', PR['title'], PR['lead'], M, P, news=PR['news'], panels=PR['panels'], extra=P.get('speedo', '') + '<h3>오늘의 목차</h3>' + eps))
+    for i, l in enumerate(L):
+        o.append(ep_section(l['id'], str(i + 1), l['short'], f'{i+1}화 · {l["ep_title"]}', l['lead'], M, P, news=l['news'], panels=l['panels'], key=l['key'], relay=l['relay'], sims=[(l['sim_title'], l['sim'][0])], close=l['close'], quiz=l['id']))
+    S3 = P['space']
+    tbl = '<div class="tw"><table class="tb"><tr><th>나라</th><th>기술 속도</th><th>사회 속도</th><th>정책 속도</th><th>정책이 움직이는 방식</th></tr>' + ''.join(f'<tr><td><b style="color:{c}">{n}</b></td><td>{a}</td><td>{b}</td><td>{d}</td><td>{x}</td></tr>' for n, c, a, b, d, x in S3['table']) + '</table></div>'
+    o.append(ep_section('space', '3D', '하루의 실험실', S3['title'], S3['lead'], M, P, news=S3['news'], panels=S3['panels'], extra=tbl, relay=S3['relay'], sims=[('세 나라의 30년을 3D 속도 공간에서', 'space3d')], close=S3['close'], quiz='space'))
     o.append(duel_html(P, M))
     S = P['summary']
     rows = ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in S['table'])
     terms = ''.join(f'<div><b>{a}</b><p>{b}</p></div>' for a, b in S['terms'])
     lims = ''.join(f'<li>{x}</li>' for x in S['analogy_limits'])
     views = ''.join(f'<div><b>{a}</b><p>{b}</p></div>' for a, b in S.get('views', []))
-    o.append(f'<section class="level" id="sum"><div class="wrap stack"><div class="lvhead"><h2>정리</h2></div><div class="tw"><table class="tb"><tr><th>단계</th><th>새로 생긴 능력</th><th>남은 한계</th></tr>{rows}</table></div><div class="steps">{terms}</div>'
+    o.append(f'<section class="level" id="sum"><div class="wrap stack"><div class="lvhead"><h2>정리</h2></div><div class="tw"><table class="tb"><tr><th>화</th><th>알게 된 것</th><th>남은 한계</th></tr>{rows}</table></div><div class="steps">{terms}</div>'
              + (f'<h3>{S["views_title"]}</h3><div class="steps">{views}</div>' if views else '') + f'<div class="explain"><h4>비유와 모형의 한계</h4><ul>{lims}</ul></div>{say("doc","magic",S["doc_line"],M)}</div></section>')
-    o.append('<section class="level" id="outro"><div class="wrap stack"><div class="lvhead"><h2>아웃트로</h2></div>' + ''.join(say(*t, M) for t in P['outro']) + '</div></section>')
+    o.append('<section class="level" id="outro"><div class="wrap stack"><div class="lvhead"><h2>에필로그</h2></div>' + CM.comic_html(P['outro_panels'], M, img, NAMES, OUT) + '</div></section>')
     o.append(KG_SEC); o.append(export_sec(M)); o.append(footer(P))
     G = kg_build(P)
     o.append(sprites(M)); o.append(tail(P, G))

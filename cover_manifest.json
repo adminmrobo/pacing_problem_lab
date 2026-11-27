@@ -1,17 +1,567 @@
 {
-  "series_ko": "페이싱 문제 연구실",
-  "title_ko": "페이싱 문제 연구실 — 기술·사회·정책, 세 가지 속도",
-  "site_title": "기술 200km, 사회 50km, 정책 20km — 세 가지 속도로 그려 보는 나라의 성장 경로",
-  "site_url": "https://adminmrobo.github.io/pacing_problem_lab/",
-  "field": "경제·수학·최적화",
-  "domain": ["econ"],
-  "skill": "ai-lab-explainer-plain 1.6",
-  "ontology": {"pages": [{"path": "index.html", "kg": true, "export": true}], "files": ["KG_00_registry.json"]},
-  "i18n": {"langs": ["ko"], "pages": {"ko": 1}, "readme_langs": ["ko"]},
-  "languages": ["ko"],
-  "items": [
-    {"id": "cover_01", "role": "cover", "embedded_in": "index.html", "key": "header#cover", "size": [1600, 900], "characters": ["doc", "asst", "fly", "jupanbot"], "robot": "jupanbot-v2", "prompt_en": "docs/COVER_01_pacing.md", "source_of": null, "status": "todo"},
-    {"id": "og", "role": "og", "path": "assets/og/cover_01.jpg", "size": [1200, 630], "characters": ["doc", "asst", "fly", "jupanbot"], "robot": "jupanbot-v2", "prompt_en": null, "source_of": "cover_01", "status": "placeholder"}
+ "series_ko": "페이싱 문제 연구실",
+ "title_ko": "페이싱 문제 연구실 — 기술·사회·정책, 세 가지 속도",
+ "site_title": "기술 200km, 사회 50km, 정책 20km — 세 가지 속도로 그려 보는 나라의 성장 경로",
+ "site_url": "https://adminmrobo.github.io/pacing_problem_lab/",
+ "field": "경제·수학·최적화",
+ "domain": [
+  "econ"
+ ],
+ "skill": "ai-lab-explainer 1.19",
+ "ontology": {
+  "pages": [
+   {
+    "path": "index.html",
+    "kg": true,
+    "export": true
+   }
   ],
-  "updated": "2026-11-27"
+  "files": [
+   "KG_00_registry.json"
+  ]
+ },
+ "i18n": {
+  "langs": [
+   "ko"
+  ],
+  "pages": {
+   "ko": 1
+  },
+  "readme_langs": [
+   "ko"
+  ]
+ },
+ "languages": [
+  "ko"
+ ],
+ "items": [
+  {
+   "id": "cover_01",
+   "role": "cover",
+   "embedded_in": "index.html",
+   "key": "header#cover",
+   "size": [
+    1600,
+    900
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "docs/COVER_01_pacing.md",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "og",
+   "role": "og",
+   "path": "assets/og/cover_01.jpg",
+   "size": [
+    1200,
+    630
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": null,
+   "source_of": "cover_01",
+   "status": "placeholder"
+  },
+  {
+   "id": "ep0_p1",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=ep0_p1]",
+   "path": "assets/comic/ep0_p1.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "sia",
+    "moa"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#ep0_p1",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "ep0_p2",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=ep0_p2]",
+   "path": "assets/comic/ep0_p2.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "asst",
+    "sia"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#ep0_p2",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "ep0_p3",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=ep0_p3]",
+   "path": "assets/comic/ep0_p3.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "asst",
+    "moa"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#ep0_p3",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "ep0_p4",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=ep0_p4]",
+   "path": "assets/comic/ep0_p4.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "doc",
+    "x1",
+    "robo"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#ep0_p4",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "ep1_p1",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=ep1_p1]",
+   "path": "assets/comic/ep1_p1.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "moa",
+    "sia"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#ep1_p1",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "ep1_p2",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=ep1_p2]",
+   "path": "assets/comic/ep1_p2.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "robo",
+    "fly"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#ep1_p2",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "ep1_p3",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=ep1_p3]",
+   "path": "assets/comic/ep1_p3.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "asst",
+    "doc"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#ep1_p3",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "ep1_p4",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=ep1_p4]",
+   "path": "assets/comic/ep1_p4.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "sia",
+    "moa"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#ep1_p4",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "ep2_p1",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=ep2_p1]",
+   "path": "assets/comic/ep2_p1.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "sia",
+    "moa"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#ep2_p1",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "ep2_p2",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=ep2_p2]",
+   "path": "assets/comic/ep2_p2.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "robo",
+    "fly"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#ep2_p2",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "ep2_p3",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=ep2_p3]",
+   "path": "assets/comic/ep2_p3.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "asst",
+    "doc"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#ep2_p3",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "ep2_p4",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=ep2_p4]",
+   "path": "assets/comic/ep2_p4.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "moa",
+    "sia"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#ep2_p4",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "ep3_p1",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=ep3_p1]",
+   "path": "assets/comic/ep3_p1.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "sia",
+    "moa"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#ep3_p1",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "ep3_p2",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=ep3_p2]",
+   "path": "assets/comic/ep3_p2.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "robo",
+    "fly"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#ep3_p2",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "ep3_p3",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=ep3_p3]",
+   "path": "assets/comic/ep3_p3.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "asst",
+    "doc"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#ep3_p3",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "ep3_p4",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=ep3_p4]",
+   "path": "assets/comic/ep3_p4.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "sia",
+    "moa"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#ep3_p4",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "ep4_p1",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=ep4_p1]",
+   "path": "assets/comic/ep4_p1.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "moa",
+    "sia"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#ep4_p1",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "ep4_p2",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=ep4_p2]",
+   "path": "assets/comic/ep4_p2.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "robo",
+    "fly"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#ep4_p2",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "ep4_p3",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=ep4_p3]",
+   "path": "assets/comic/ep4_p3.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "asst",
+    "doc"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#ep4_p3",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "ep4_p4",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=ep4_p4]",
+   "path": "assets/comic/ep4_p4.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "sia",
+    "asst"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#ep4_p4",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "sp_p1",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=sp_p1]",
+   "path": "assets/comic/sp_p1.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "asst",
+    "sia"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#sp_p1",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "sp_p2",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=sp_p2]",
+   "path": "assets/comic/sp_p2.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "robo",
+    "fly"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#sp_p2",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "sp_p3",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=sp_p3]",
+   "path": "assets/comic/sp_p3.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "doc",
+    "moa"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#sp_p3",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "sp_p4",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=sp_p4]",
+   "path": "assets/comic/sp_p4.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "moa",
+    "sia"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#sp_p4",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "ep_out1",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=ep_out1]",
+   "path": "assets/comic/ep_out1.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "sia",
+    "moa"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#ep_out1",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "ep_out2",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=ep_out2]",
+   "path": "assets/comic/ep_out2.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "fly",
+    "robo"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#ep_out2",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "ep_out3",
+   "role": "scene",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=ep_out3]",
+   "path": "assets/comic/ep_out3.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "asst",
+    "doc",
+    "x2"
+   ],
+   "prompt_en": "docs/COMIC_PANELS.md#ep_out3",
+   "source_of": null,
+   "status": "todo"
+  }
+ ],
+ "updated": "2026-11-27"
 }
